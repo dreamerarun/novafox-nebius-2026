@@ -85,8 +85,23 @@ pipeline. Downloading the MolmoBot data and building the round-1 `fam2_*` sets a
 
 Steps 5 and 6 also upload and submit; set `REPO` and `BASE_IMAGE` first.
 
-The exact bytes of our model cannot be rebuilt: training is not deterministic, the RoboLab demonstration set
-grew between runs A and B, and some generation settings changed during the competition.
+## Rebuilding the submission image
+
+The submitted image is our v1 image plus one layer holding the `mix_r_rl` checkpoint.
+
+1. Base image, pinned by digest (GR00T N1.7 DROID serving, built from positronic's
+   `docker/Dockerfile.serve-gr00t-n17-droid` at main of 2026-11-20):
+   `docker.io/arunmurugesan0110/novafox-policy@sha256:0ddd1968d2f0b9a897b62962a7cd692c9d23d8057065e65dc2f25b942ee21ce3`
+   (`tools/build_policy_image.sh` uses it by default).
+2. Checkpoint: `checkpoint/fetch_mix_r_rl.sh <dir>` downloads the files from this repository's public release
+   `mix_r_rl-checkpoint` (no login; the model shards are split into parts under 2 GB), rebuilds them and checks
+   every file against `checkpoint/mix_r_rl.sha256`. The checkpoint is a fine-tune of NVIDIA GR00T N1.7 and stays
+   under NVIDIA's model licence, not Apache-2.0.
+3. `tools/build_policy_image.sh <dir> <tag>` adds the checkpoint layer.
+
+Retraining from scratch will not give identical weights: training is not deterministic, the RoboLab demonstration
+set grew between runs A and B, and some generation settings changed during the competition. The published
+checkpoint is the exact model that was submitted.
 
 ## Licence
 

@@ -9,7 +9,7 @@ ckpt="${1:?checkpoint dir}"
 tag="${2:?image tag}"
 mode="--load"
 [ "${3:-}" = --push ] && mode="--push"
-base=${BASE_IMAGE:?set BASE_IMAGE to a GR00T N1.7 DROID serving image (positronic docker/Dockerfile.serve-gr00t-n17-droid)}
+base=${BASE_IMAGE:-docker.io/arunmurugesan0110/novafox-policy@sha256:0ddd1968d2f0b9a897b62962a7cd692c9d23d8057065e65dc2f25b942ee21ce3}  # our v1 image (GR00T N1.7 DROID serving, positronic main of 2026-11-20); see README
 ctx=$(mktemp -d)
 trap 'rm -rf "$ctx"' EXIT
 cat > "$ctx/Dockerfile" <<DOCKERFILE
